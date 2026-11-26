@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MBSEVEN — мультипространство одежды, красоты и подарков, Бугульма</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f7f6f4;--ink:#141414;--mut:#6b6862;--sand:#e8e2d9;--pow:#ecd9d3;--line:#e4e0d9;--btn:#141414;--btnt:#fff;--ph1:#e8e2d9;--ph2:#d6cdbf;--gl:#141414;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--bg2:#1c1b1a;--ink:#f3f1ed;--mut:#a29e96;--sand:#34302a;--pow:#3d302d;--line:#2e2c29;--btn:#f3f1ed;--btnt:#141414;--ph1:#34302a;--ph2:#2a2622;--gl:#f3f1ed}}
+:root[data-theme="dark"]{--bg:#141414;--bg2:#1c1b1a;--ink:#f3f1ed;--mut:#a29e96;--sand:#34302a;--pow:#3d302d;--line:#2e2c29;--btn:#f3f1ed;--btnt:#141414;--ph1:#34302a;--ph2:#2a2622;--gl:#f3f1ed}
+html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Inter,system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo b{font-weight:800;letter-spacing:.22em;font-size:20px;display:block;line-height:1.1}
+.logo small{font-size:10px;color:var(--mut);display:block;max-width:190px;line-height:1.3;margin-top:2px}
+.acts{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.acts .ph{display:none}
+.cartbtn{background:var(--btn);color:var(--btnt);border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13px}
+nav{display:flex;gap:22px;overflow-x:auto;padding:0 0 10px;font-size:13px;font-weight:600;white-space:nowrap;scrollbar-width:none}
+nav a{color:var(--mut)}nav a:hover{color:var(--ink)}
+@media(min-width:900px){.acts .ph{display:inline}nav{justify-content:center;padding:0 0 12px}.logo small{max-width:none}}
+.hero{display:grid;gap:28px;padding:36px 0 56px;align-items:center}
+.hero h1{font-size:clamp(30px,5.5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+.hero p{color:var(--mut);font-size:17px;max-width:540px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1px solid var(--btn);background:var(--btn);color:var(--btnt);padding:14px 24px;border-radius:99px;font-weight:700;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.heroimg{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,var(--ph1),var(--pow));position:relative;overflow:hidden}
+.heroimg svg{position:absolute;bottom:-3%;left:4%;width:92%}
+.heroimg span{position:absolute;left:16px;top:16px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:700;padding:5px 12px;border-radius:99px}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;padding:64px 0 80px}}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3.5vw,36px);letter-spacing:-.02em;margin:0 0 24px;font-weight:800}
+.dirs{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.dirs{grid-template-columns:repeat(2,1fr)}}@media(min-width:1050px){.dirs{grid-template-columns:repeat(4,1fr)}}
+.dir{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;transition:.2s}
+.dir:hover,.dir.on{border-color:var(--btn);background:var(--bg2)}
+.dir i{display:inline-block;font-style:normal;font-weight:800;font-size:11px;padding:4px 11px;border-radius:99px;background:var(--sand);margin-bottom:14px}
+.dir:nth-child(2) i{background:var(--pow)}
+.dir h3{margin:0 0 8px;font-size:17px}.dir p{margin:0;color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:28px;scrollbar-width:none}
+.tab{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 18px;border-radius:99px;font-weight:600;font-size:13px;white-space:nowrap}
+.tab.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:28px 20px}}
+@media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card .img{aspect-ratio:3/4;border-radius:14px;background:linear-gradient(170deg,var(--c1),var(--c2));position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.card .img svg{width:60%;margin-bottom:8%}
+.badge{position:absolute;left:10px;top:10px;background:var(--sand);color:var(--ink);font-size:10px;font-weight:700;padding:4px 10px;border-radius:99px}
+.badge.pw{background:var(--pow)}
+.card small{color:var(--mut);font-size:11px;display:block;margin-top:12px}
+.card h3{font-size:14px;font-weight:600;margin:2px 0;line-height:1.3}
+.price{font-weight:800;font-size:15px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sz{min-width:38px;padding:6px 8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font-size:12px;font-weight:600}
+.sz.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.add{width:100%;padding:12px;border-radius:99px;border:1px solid var(--btn);background:var(--btn);color:var(--btnt);font-weight:700;font-size:13px}
+.hint{color:#b3261e;font-size:11px;min-height:15px;margin:0 0 4px}
+.alt{background:var(--bg2)}
+.adv{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.adv{grid-template-columns:repeat(2,1fr)}}@media(min-width:1050px){.adv{grid-template-columns:repeat(4,1fr)}}
+.adv div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.adv i{display:inline-block;background:var(--sand);color:var(--ink);font-style:normal;font-weight:800;font-size:12px;padding:4px 11px;border-radius:99px;margin-bottom:14px}
+.adv h3{margin:0 0 8px;font-size:17px}.adv p{margin:0;color:var(--mut);font-size:14px}
+.contacts{display:grid;gap:24px}
+@media(min-width:900px){.contacts{grid-template-columns:1fr 1.2fr}}
+.pt{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:20px;margin-bottom:12px}
+.pt b{display:block;font-size:16px}.pt span{color:var(--mut);font-size:14px}
+.map{border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;opacity:0;pointer-events:none;transition:.25s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:100;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);font-weight:800;font-size:18px}
+.x{background:none;border:0;color:var(--ink);font-size:26px;line-height:1}
+.db{flex:1;overflow-y:auto;padding:16px 20px}
+.it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it .th{width:54px;height:68px;border-radius:8px;background:linear-gradient(170deg,var(--c1),var(--c2));flex:none}
+.it .in{flex:1}.it small{color:var(--mut)}
+.q{display:flex;align-items:center;gap:8px;margin-top:6px}
+.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:700;font-size:13px;margin-bottom:6px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:13px;cursor:pointer}
+input[type=text],input[type=tel]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;margin-top:8px}
+.df{padding:16px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:12px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(420px,calc(100% - 32px));max-height:90vh;overflow-y:auto;background:var(--bg);border-radius:20px;padding:28px;z-index:110;opacity:0;pointer-events:none;transition:.25s}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal h3{margin:0 0 8px;font-size:20px}.modal p{color:var(--mut);margin:0 0 12px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top">
+<a class="logo" href="#top"><b>MBSEVEN</b><small>Мультипространство одежды, красоты и подарков • Бугульма</small></a>
+<div class="acts"><a class="ph" href="tel:+79061188878">+7 (906) 118-88-78</a><a href="https://vk.ru/mbseven_bugulma" target="_blank" rel="noopener">ВК</a><button class="cartbtn" id="cartBtn">Корзина · <span id="cnt">0</span></button></div>
+</div>
+<nav><a href="#catalog" data-f="all">Каталог</a><a href="#catalog" data-f="cloth">Одежда</a><a href="#catalog" data-f="beauty">Парфюмерия и косметика</a><a href="#catalog" data-f="acc">Аксессуары и боксы</a><a href="#adv">Доставка и рассрочка</a><a href="#contacts">Адреса</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div><h1>Мультипространство стиля и красоты «MBseven» в Бугульме</h1>
+<p>Женская и детская одежда, парфюмерия, косметика, сумки, аксессуары и готовые подарочные боксы. Два пространства в центре города, рассрочка без переплат и доставка по всей России.</p>
+<div class="btns"><a class="btn" href="#catalog">Открыть каталог</a><button class="btn ghost" id="styl">Собрать подарочный бокс</button></div></div>
+<div class="heroimg"><span>Имиджевое фото: образ + аромат</span>
+<svg viewBox="0 0 300 330"><path d="M90 40q30-22 60 0l26 30 14 130-24 8-6-60v182H80V148l-6 60-24-8 14-130z" fill="var(--gl)" opacity=".85"/><rect x="214" y="190" width="50" height="104" rx="8" fill="var(--bg)" opacity=".9"/><rect x="230" y="168" width="18" height="22" rx="3" fill="var(--gl)"/><rect x="222" y="208" width="34" height="40" rx="3" fill="var(--pow)"/></svg></div>
+</div>
+
+<section class="alt"><div class="wrap">
+<h2>Направления</h2>
+<div class="dirs" id="dirs">
+<button class="dir" data-f="cloth"><i>01</i><h3>Женская и детская одежда</h3><p>Базовые костюмы, верхняя одежда, платья, белье и стильные детские комплекты.</p></button>
+<button class="dir" data-f="beauty"><i>02</i><h3>Парфюмерия и косметика</h3><p>Стойкие ароматы, уходовая и декоративная косметика.</p></button>
+<button class="dir" data-f="bags"><i>03</i><h3>Сумки, ремни и галантерея</h3><p>Акцентные детали, которые собирают весь образ.</p></button>
+<button class="dir" data-f="box"><i>04</i><h3>MBsevenBOX и сертификаты</h3><p>Готовые подарочные наборы и сертификаты на любой бюджет.</p></button>
+</div></div></section>
+
+<section id="catalog"><div class="wrap">
+<h2>Каталог</h2>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="alt" id="adv"><div class="wrap">
+<h2>Преимущества MBseven</h2>
+<div class="adv">
+<div><i>01</i><h3>Всё в одном месте</h3><p>От одежды и обуви до парфюма и подарка подруге.</p></div>
+<div><i>02</i><h3>Две локации в центре</h3><p>Примерка и самовывоз на ул. Гоголя, 38 и ул. Советской, 56.</p></div>
+<div><i>03</i><h3>Удобная рассрочка</h3><p>Забирайте покупки сразу, оплачивайте комфортными частями.</p></div>
+<div><i>04</i><h3>Доставка по всей России</h3><p>Отправляем заказы СДЭК и Почтой в любой город.</p></div>
+</div></div></section>
+
+<section id="contacts"><div class="wrap">
+<h2>Контакты</h2>
+<div class="contacts">
+<div>
+<div class="pt"><b>MBseven</b><span>г. Бугульма, ул. Николая Гоголя, 38<br>Ежедневно 10:00–19:00</span></div>
+<div class="pt"><b>MBsevenBOX</b><span>г. Бугульма, ул. Советская, 56<br>Ежедневно 10:00–19:00</span></div>
+<p><a href="tel:+79061188878"><b>+7 (906) 118-88-78</b></a><br><a href="https://vk.ru/mbseven_bugulma" target="_blank" rel="noopener">Мы во ВКонтакте →</a></p>
+</div>
+<div class="map"><svg viewBox="0 0 600 420" role="img" aria-label="Схема: два пространства в Бугульме">
+<rect width="600" height="420" fill="var(--bg2)"/>
+<g stroke="var(--line)" stroke-width="14" fill="none" stroke-linecap="round"><path d="M0 120H600M0 300H600M120 0V420M300 0V420M480 0V420"/></g>
+<g stroke="var(--sand)" stroke-width="6" fill="none"><path d="M0 210L600 190M200 0L240 420"/></g>
+<text x="310" y="108" font-size="12" fill="var(--mut)" font-family="Manrope">ул. Н. Гоголя</text>
+<text x="130" y="288" font-size="12" fill="var(--mut)" font-family="Manrope">ул. Советская</text>
+<circle cx="300" cy="120" r="12" fill="var(--btn)"/><circle cx="300" cy="120" r="4" fill="var(--btnt)"/><text x="318" y="144" font-size="14" font-weight="700" fill="var(--ink)" font-family="Manrope">MBseven · Гоголя, 38</text>
+<circle cx="200" cy="300" r="12" fill="var(--btn)"/><circle cx="200" cy="300" r="4" fill="var(--btnt)"/><text x="218" y="324" font-size="14" font-weight="700" fill="var(--ink)" font-family="Manrope">MBsevenBOX · Советская, 56</text>
+<text x="16" y="404" font-size="11" fill="var(--mut)" font-family="Manrope">Схема города. Сюда можно подключить интерактивную карту.</text></svg></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">© MBseven, Бугульма · +7 (906) 118-88-78</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина">
+<div class="dh">Корзина<button class="x" id="close" aria-label="Закрыть">×</button></div>
+<div class="db"><div id="items"></div>
+<fieldset><legend>Способ получения</legend>
+<label class="opt"><input type="radio" name="d" value="Самовывоз: MBseven, ул. Николая Гоголя, 38" checked>Самовывоз: MBseven, ул. Николая Гоголя, 38</label>
+<label class="opt"><input type="radio" name="d" value="Самовывоз: MBsevenBOX, ул. Советская, 56">Самовывоз: MBsevenBOX, ул. Советская, 56</label>
+<label class="opt"><input type="radio" name="d" value="Доставка по России (СДЭК / Почта)">Доставка по России (СДЭК / Почта)</label></fieldset>
+<input type="text" id="nm" placeholder="Имя" autocomplete="name"><input type="tel" id="tel" placeholder="Телефон" autocomplete="tel">
+<p class="hint" id="err"></p></div>
+<div class="df"><div class="tot"><span>Итого</span><span id="sum">0 ₽</span></div><button class="add" id="order">Оформить заказ</button></div>
+</aside>
+<div class="modal" id="mOrder"><h3>Заявка отправлена</h3><p id="mTxt"></p><button class="add" data-close>Отлично</button></div>
+<div class="modal" id="mStyl"><h3>Подбор подарка или образа</h3><p>Для кого и по какому поводу? Менеджер MBseven свяжется с вами и соберёт бокс или образ под бюджет.</p>
+<label class="opt"><input type="radio" name="g" value="Подарочный бокс" checked>Подарочный бокс</label><label class="opt"><input type="radio" name="g" value="Образ">Образ из одежды и аксессуаров</label>
+<input type="text" id="sn" placeholder="Имя"><input type="tel" id="st" placeholder="Телефон"><input type="text" id="sb" placeholder="Бюджет, ₽ (необязательно)"><p class="hint" id="se"></p><button class="add" id="sGo">Отправить</button></div>
+
+<script>
+const R=['116','122','128','134','140'],S=['XS','S','M','L'];
+const P=[
+{id:1,n:'Утепленный прогулочный костюм с начесом',p:5490,c:'w',k:'Женская одежда',l:'Размер',s:S,b:'Хит',c1:'#e8e2d9',c2:'#cfc4b3',t:'suit'},
+{id:2,n:'Детский утепленный жилет из флиса тедди',p:2890,c:'kids',k:'Детская коллекция',l:'Рост',s:R,b:'Дети',c1:'#e6e0d4',c2:'#cbbfae',t:'vest'},
+{id:3,n:'Селективный парфюм (унисекс / женский)',p:3490,c:'beauty',k:'Парфюмерия',l:'Объем',s:['30 мл','50 мл','100 мл'],b:'Бьюти',pw:1,c1:'#f1e3de',c2:'#e0c8c0',t:'bottle'},
+{id:4,n:'Набор уходовой косметики для лица и тела',p:2590,c:'beauty',k:'Косметика',l:'',s:[],b:'Бьюти',pw:1,c1:'#f3e8e3',c2:'#e2cdc5',t:'jar'},
+{id:5,n:'Базовая сумка-кроссбоди из экокожи',p:3200,c:'bags',k:'Сумки и аксессуары',l:'Цвет',s:['Черный','Бежевый','Шоколад'],b:'',c1:'#e9e3da',c2:'#cfc3b2',t:'bag'},
+{id:6,n:'Готовый подарочный бокс «MBsevenBOX»',p:3990,c:'box',k:'Подарочные боксы',l:'',s:[],b:'Подарок',c1:'#e8e2d9',c2:'#d0c5b4',t:'box'},
+{id:7,n:'Подарочный сертификат MBseven',p:3000,c:'box',k:'Подарочные боксы',l:'Номинал',s:['2 000 ₽','3 000 ₽','5 000 ₽'],nom:1,b:'Подарок',c1:'#efe9df',c2:'#d8cdbd',t:'card'},
+{id:8,n:'Пальто оверсайз с шерстью',p:8900,c:'w',k:'Женская одежда',l:'Размер',s:S,b:'Новинка',c1:'#d9d2c7',c2:'#b9ae9d',t:'coat'},
+{id:9,n:'Платье-рубашка миди',p:4790,c:'w',k:'Женская одежда',l:'Размер',s:S,b:'',c1:'#f0ece5',c2:'#d6cfc2',t:'dress'},
+{id:10,n:'Кожаный ремень с матовой пряжкой',p:1890,c:'bags',k:'Сумки и аксессуары',l:'Размер',s:['S','M','L'],b:'',c1:'#efe9df',c2:'#d3c9b8',t:'belt'}];
+const T=[['all','Все новинки'],['w','Женская одежда'],['kids','Детская коллекция'],['beauty','Парфюмерия и бьюти'],['bags','Сумки и аксессуары'],['box','Подарочные боксы']];
+const F={all:null,cloth:['w','kids'],acc:['bags','box']};
+const SV={suit:'M70 20q30-20 60 0l30 40 20 120-30 8-8-70v142H78V118l-8 70-30-8 20-120z',vest:'M60 30q40-20 80 0l12 60v120H48V90z',coat:'M65 15q35-15 70 0l40 50 12 170H13L25 65z',dress:'M80 20h40l10 50 40 190H30L70 70z',bottle:'M80 70h40v20h20v140H60V90h20zM88 40h24v30H88z',jar:'M40 100h120v110H40zM50 70h100v30H50z',bag:'M40 90h120l10 130H30zM70 90q0-50 30-50t30 50h-14q0-30-16-30t-16 30z',belt:'M10 110h180v40H10zM130 100h40v60h-40z',box:'M30 100h140v110H30zM20 70h160v30H20zM94 70h12v140H94z',card:'M30 90h140v90H30z'};
+const svg=t=>`<svg viewBox="0 0 200 260"><path d="${SV[t]}" fill="var(--gl)" opacity=".8"/></svg>`;
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+let flt='all',cart=[],sel={};
+const price=(x,z)=>x.nom?parseInt(z.replace(/\D/g,'')):x.p;
+function tabs(){$('#tabs').innerHTML=T.map(([k,l])=>`<button class="tab ${k===flt?'on':''}" data-k="${k}">${l}</button>`).join('');
+ document.querySelectorAll('.dir').forEach(d=>d.classList.toggle('on',d.dataset.f===flt))}
+function grid(){const a=F[flt]||(flt==='all'?null:[flt]);
+ $('#grid').innerHTML=P.filter(x=>!a||a.includes(x.c)).map(x=>`<article class="card" style="--c1:${x.c1};--c2:${x.c2}"><div class="img">${x.b?`<span class="badge ${x.pw?'pw':''}">${x.b}</span>`:''}${svg(x.t)}</div><small>${x.k}</small><h3>${x.n}</h3><div class="price">${x.nom?'от 2 000 ₽':fmt(x.p)}</div>${x.s.length?`<div class="sizes" aria-label="${x.l}">${x.s.map(z=>`<button class="sz ${sel[x.id]===z?'on':''}" data-id="${x.id}" data-z="${z}">${z}</button>`).join('')}</div><p class="hint" id="h${x.id}"></p>`:'<div style="height:12px"></div>'}<button class="add" data-add="${x.id}">Добавить в корзину</button></article>`).join('')}
+function setF(k){flt=k;tabs();grid()}
+$('#tabs').onclick=e=>{const k=e.target.dataset.k;if(k)setF(k)};
+document.querySelectorAll('nav a[data-f]').forEach(a=>a.onclick=()=>setF(a.dataset.f));
+document.querySelectorAll('.dir').forEach(d=>d.onclick=()=>{setF(d.dataset.f);$('#catalog').scrollIntoView()});
+$('#grid').onclick=e=>{const d=e.target.dataset;
+ if(d.z){sel[d.id]=d.z;grid()}
+ if(d.add){const x=P.find(p=>p.id==d.add);let z='';
+  if(x.s.length){if(!sel[x.id]){$('#h'+x.id).textContent='Выберите: '+x.l.toLowerCase();return}z=sel[x.id]}
+  const f=cart.find(i=>i.id===x.id&&i.z===z);f?f.q++:cart.push({id:x.id,z,q:1,pr:price(x,z)});upd();open_()}};
+function upd(){$('#cnt').textContent=cart.reduce((a,i)=>a+i.q,0);
+ $('#items').innerHTML=cart.length?cart.map((i,k)=>{const x=P.find(p=>p.id===i.id);return `<div class="it" style="--c1:${x.c1};--c2:${x.c2}"><div class="th"></div><div class="in"><b>${x.n}</b><br><small>${i.z?x.l+': '+i.z:x.k}</small><div class="q"><button data-m="${k}" aria-label="Меньше">−</button>${i.q}<button data-p="${k}" aria-label="Больше">+</button></div></div><b>${fmt(i.pr*i.q)}</b></div>`}).join(''):'<div class="empty">Корзина пуста</div>';
+ $('#sum').textContent=fmt(cart.reduce((a,i)=>a+i.pr*i.q,0))}
+$('#items').onclick=e=>{const d=e.target.dataset;if(d.p!==undefined)cart[d.p].q++;if(d.m!==undefined&&--cart[d.m].q<=0)cart.splice(d.m,1);upd()};
+const open_=()=>{$('#drawer').classList.add('on');$('#ov').classList.add('on')};
+const closeAll=()=>document.querySelectorAll('.drawer.on,.modal.on,.ov.on').forEach(e=>e.classList.remove('on'));
+const show=id=>{$(id).classList.add('on');$('#ov').classList.add('on')};
+$('#cartBtn').onclick=open_;$('#close').onclick=closeAll;$('#ov').onclick=closeAll;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+$('#styl').onclick=()=>show('#mStyl');
+const ok=(n,t)=>n.trim().length>1&&t.replace(/\D/g,'').length>=10;
+$('#sGo').onclick=()=>{if(!ok($('#sn').value,$('#st').value)){$('#se').textContent='Укажите имя и телефон';return}
+ $('#se').textContent='';const g=document.querySelector('input[name=g]:checked').value;closeAll();
+ $('#mTxt').textContent=`Спасибо! Заявка («${g}») передана менеджеру в Telegram (демо). Мы свяжемся с вами по номеру ${$('#st').value}.`;show('#mOrder')};
+$('#order').onclick=()=>{if(!cart.length){$('#err').textContent='Добавьте товары в корзину';return}
+ if(!ok($('#nm').value,$('#tel').value)){$('#err').textContent='Укажите имя и телефон';return}
+ $('#err').textContent='';const m=document.querySelector('input[name=d]:checked').value,s=$('#sum').textContent,t=$('#tel').value;
+ closeAll();$('#mTxt').textContent=`Заявка передана менеджеру в Telegram (демо). Получение: ${m}. Сумма: ${s}. Мы свяжемся с вами по номеру ${t}.`;
+ cart=[];upd();show('#mOrder')};
+tabs();grid();upd();
+</script>
+</body>
+</html>
